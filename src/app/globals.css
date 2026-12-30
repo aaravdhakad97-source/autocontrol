@@ -1,0 +1,269 @@
+/* Scan only src/ for class names (keeps engine/.venv out of Tailwind's scanner). */
+@import "tailwindcss" source("../");
+
+/* "Lamplight": see DESIGN.md for the role of every token. */
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Nirmala UI", sans-serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Warm graphite surfaces */
+  --color-ink-950: #111110;
+  --color-ink-900: #161615;
+  --color-ink-850: #1b1b19;
+  --color-ink-800: #222220;
+  --color-ink-750: #292826;
+  --color-ink-700: #33322f;
+  --color-ink-600: #45433f;
+  --color-ink-500: #5e5c56;
+
+  /* Paper: every text-white, bg-white and border-white in the app is this warm white. */
+  --color-white: #edebe5;
+
+  /* The one accent: links, focus, active states, the logo, the terminal prompt. */
+  --color-accent: #e9b44c;
+  --color-accent-strong: #f2c66e;
+  --color-accent-ink: #1a1406;
+
+  /* Status */
+  --color-mint: #5dbb8a;
+  --color-amber: #f0883e;
+  --color-rose: #ef6461;
+
+  /* Admin chart series (and the old names the charts still use) */
+  --color-chart-1: #e9b44c;
+  --color-chart-2: #8fbf9a;
+  --color-chart-3: #7aa2f7;
+  --color-chart-4: #d98b6a;
+  --color-chart-5: #b4a0e5;
+  --color-chart-6: #cdbe9c;
+  --color-cyan: #e9b44c;
+  --color-violet: #8fbf9a;
+  --color-pink: #d98b6a;
+
+  --shadow-float: 0 16px 40px -16px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(237 235 229 / 0.08);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+}
+
+/* Light theme (the default, Claude-style warm ivory): the same token names with light values, so every
+   component follows. "text-white" is the ink color, "ink-950" the page. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink-950: #faf9f5;
+  --color-ink-900: #f4f2ec;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #eeece5;
+  --color-ink-750: #e6e3da;
+  --color-ink-700: #dbd8cd;
+  --color-ink-600: #c9c5b8;
+  --color-ink-500: #9f9b8f;
+  --color-white: #1f1e1b;
+  --color-accent: #9a5f10;
+  --color-accent-strong: #7d4c0b;
+  --color-accent-ink: #fffaf0;
+  --color-mint: #2b8456;
+  --color-amber: #b9561a;
+  --color-rose: #c23b38;
+  --shadow-float: 0 14px 36px -14px rgb(31 30 27 / 0.22), 0 0 0 1px rgb(31 30 27 / 0.08);
+}
+/* Islands that stay dark in both themes: code blocks, terminals, previews. */
+.theme-dark {
+  color-scheme: dark;
+  --color-ink-950: #111110;
+  --color-ink-900: #161615;
+  --color-ink-850: #1b1b19;
+  --color-ink-800: #222220;
+  --color-ink-750: #292826;
+  --color-ink-700: #33322f;
+  --color-ink-600: #45433f;
+  --color-ink-500: #5e5c56;
+  --color-white: #edebe5;
+  --color-accent: #e9b44c;
+  --color-accent-strong: #f2c66e;
+  --color-mint: #5dbb8a;
+  --color-amber: #f0883e;
+  --color-rose: #ef6461;
+  color: #dcd8cf;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes text-sheen {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* The "working" verb: a soft light sweeping across the text, like a terminal agent's status line. */
+.shimmer-text {
+  color: color-mix(in oklab, var(--color-white) 62%, transparent);
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--color-white) 55%, transparent) 0%,
+    color-mix(in oklab, var(--color-white) 55%, transparent) 38%,
+    var(--color-accent) 50%,
+    color-mix(in oklab, var(--color-white) 55%, transparent) 62%,
+    color-mix(in oklab, var(--color-white) 55%, transparent) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-sheen 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text { animation: none; -webkit-text-fill-color: currentColor; background: none; }
+}
+/* Live thoughts fade out at the top as they scroll. */
+.thought-fade {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+/* Bars and panels that sit over content: solid, no blur (blur is costly and made text behind show through). */
+@utility glass {
+  background: color-mix(in oklab, var(--color-ink-950) 97%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 8%, transparent);
+}
+/* Things that float: menus, dialogs, toasts. */
+@utility glass-strong {
+  background: var(--color-ink-850);
+  border: 1px solid color-mix(in oklab, var(--color-white) 10%, transparent);
+  box-shadow: var(--shadow-float);
+}
+/* Kept for old markup: emphasis is the accent color now, never a gradient. */
+@utility text-gradient {
+  color: var(--color-accent);
+}
+@utility text-gradient-animated {
+  color: var(--color-accent);
+}
+/* The primary button fill: paper, with dark text (pair with text-ink-950). */
+@utility bg-brand {
+  background-color: var(--color-white);
+  &:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-white) 88%, var(--color-ink-950));
+  }
+}
+@utility border-gradient {
+  border: 1px solid color-mix(in oklab, var(--color-white) 10%, transparent);
+  background: var(--color-ink-850);
+}
+@utility skeleton {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--color-white) 4%, transparent) 0px, color-mix(in oklab, var(--color-white) 9%, transparent) 120px, color-mix(in oklab, var(--color-white) 4%, transparent) 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@utility grid-bg {
+  background-image: none;
+}
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-white) 16%, transparent) transparent;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink-950);
+    color: color-mix(in oklab, var(--color-white) 92%, transparent);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(233 180 76 / 0.32);
+    color: #fff;
+  }
+  /* The ring's color is set at rest, so focusing only switches it on: no fade from the text color
+     (Tailwind's `transition` animates outline-color, which made rings start near-black). */
+  *, ::before, ::after {
+    outline-color: var(--color-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-white) 14%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Markdown answers ---------- */
+.md { font-family: var(--font-display); font-size: 1.09rem; line-height: 1.62; font-optical-sizing: auto; color: color-mix(in oklab, var(--color-white) 92%, transparent); overflow-wrap: break-word; }
+.md > *:first-child { margin-top: 0; }
+.md > *:last-child { margin-bottom: 0; }
+.md p { margin: 0.7em 0; }
+.md h1, .md h2, .md h3, .md h4 { font-family: var(--font-sans); color: var(--color-white); line-height: 1.3; margin: 1.4em 0 0.5em; font-weight: 600; letter-spacing: -0.01em; }
+.md h1 { font-size: 1.4rem; }
+.md h2 { font-size: 1.2rem; }
+.md h3 { font-size: 1.05rem; }
+.md h4 { font-size: 1rem; }
+.md ul, .md ol { margin: 0.6em 0; padding-left: 1.4em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.25em 0; }
+.md li::marker { color: color-mix(in oklab, var(--color-white) 45%, transparent); }
+.md a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(233 180 76 / 0.4); }
+.md a:hover { text-decoration-color: var(--color-accent); }
+.md strong { color: var(--color-white); font-weight: 600; }
+.md blockquote { margin: 0.9em 0; padding: 0.4em 1em; border-left: 2px solid color-mix(in oklab, var(--color-white) 25%, transparent); color: color-mix(in oklab, var(--color-white) 75%, transparent); }
+.md blockquote p { margin: 0.3em 0; }
+.md hr { border: 0; border-top: 1px solid color-mix(in oklab, var(--color-white) 10%, transparent); margin: 1.4em 0; }
+.md-table { margin: 1.1em 0; overflow-x: auto; border: 1px solid color-mix(in oklab, var(--color-white) 11%, transparent); border-radius: 12px; }
+.md table { width: 100%; border-collapse: collapse; margin: 0; font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.md th, .md td { padding: 0.6em 0.95em; text-align: left; vertical-align: top; min-width: 5.5rem; }
+.md th { background: color-mix(in oklab, var(--color-white) 4%, transparent); color: var(--color-white); font-weight: 600; border-bottom: 1px solid color-mix(in oklab, var(--color-white) 11%, transparent); }
+.md tr + tr td { border-top: 1px solid color-mix(in oklab, var(--color-white) 7%, transparent); }
+.md .katex { font-size: 1.08em; }
+.md .katex-display { margin: 1em 0; padding: 0.15em 0; overflow-x: auto; overflow-y: hidden; }
+.md :not(pre) > code { font-family: var(--font-mono); font-size: 0.86em; padding: 0.12em 0.4em; border-radius: 5px; background: color-mix(in oklab, var(--color-white) 8%, transparent); color: var(--color-accent-strong); }
+.md img { max-width: 100%; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--color-white) 10%, transparent); }
+
+/* ---------- Landing: the hero picture settles in once ---------- */
+@keyframes settle-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-showcase { animation: settle-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- Code highlighting (highlight.js tokens): warm, low-saturation ---------- */
+.hljs { color: #dcd8cf; background: transparent; }
+.hljs-comment, .hljs-quote { color: #7d7a72; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type { color: #e0a85e; }
+.hljs-string, .hljs-attr-value, .hljs-template-tag, .hljs-addition { color: #a8c98a; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #d98b6a; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #8fb4e8; }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-variable, .hljs-params { color: #c9b38a; }
+.hljs-built_in, .hljs-class .hljs-title, .hljs-title.class_ { color: #e6c07b; }
+.hljs-name, .hljs-tag, .hljs-selector-class, .hljs-selector-id { color: #d98b6a; }
+.hljs-meta, .hljs-deletion { color: #ef6461; }
+.hljs-regexp, .hljs-link { color: #8fbf9a; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }

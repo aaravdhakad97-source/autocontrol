@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lumisk",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev.mjs"],
+      "port": 3000
+    },
+    {
+      "name": "lumisk-fast",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/fast.mjs"],
+      "port": 3000
+    }
+  ]
+}

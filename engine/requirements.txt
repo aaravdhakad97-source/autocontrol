@@ -1,0 +1,27 @@
+# Lumisk engine runtime. The exact versions are in constraints.txt.
+-c constraints.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+sqlalchemy[asyncio]>=2.0.30
+greenlet>=3.1
+aiosqlite>=0.20
+python-dotenv>=1.0
+cryptography>=42
+anthropic
+python-multipart>=0.0.18
+pypdf>=5.1
+pillow>=11.0
+tzdata>=2024.1  # time zones for the Date & time plugin (Windows has no system tz database)
+sentry-sdk>=2.18
+e2b>=2.30,<3  # Agent mode sandboxes (only used when E2B_API_KEY is set)
+
+asyncpg>=0.30; sys_platform == "linux"  # Postgres, for a hosted Lumisk
+
+# Tests
+pytest>=8
+pytest-asyncio>=0.24
+
+# Optional (install when you need them):
+#   redis>=5      -> set REDIS_URL to share rate limits across engine instances
+#   asyncpg>=0.30 -> set DATABASE_URL=postgresql://... for Postgres (Supabase / Neon); installed by itself on Linux

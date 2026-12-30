@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/scheduled/layout,_N_T_/scheduled/page,_N_T_/scheduled"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/1b692806a5768a52acd69740cc731182b75f4dcd13bd9b7edd95f30cf3692d8c/$/scheduled",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/scheduled/page"
+    },
+    "isFallback": false
+  }
+}

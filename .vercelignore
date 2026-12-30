@@ -1,0 +1,22 @@
+# Never uploaded: secrets, data, builds, and the parts that only make sense on this computer.
+.env
+.env.*
+.claude
+.next
+.next-*
+node_modules
+desktop
+engine/.venv
+engine/data
+engine/tests
+engine/.pytest_cache
+__pycache__
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.tsbuildinfo
+
+# private security notes
+AUDIT.md

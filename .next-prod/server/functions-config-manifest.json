@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/engine/[...path]": {
+      "maxDuration": 300
+    }
+  }
+}
