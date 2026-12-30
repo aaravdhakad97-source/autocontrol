@@ -1,3 +1,4 @@
+
 # Lumisk: a multi-model AI engine
 
 Lumisk is one chat app that works with many AI models together. Each request is
@@ -742,3 +743,7 @@ and restore drill) and keeps your ticks for the parts only a person can do.
   which also stops Next.js. `npm run dev` doesn't use it (`scripts/dev.mjs` watches
   `engine/app` and restarts only the engine). If you run uvicorn by hand, leave out
   `--reload`, or run it in its own terminal window.
+
+# autocontrol
+control your whole device by just voice, it help you to do online things, help to managing platform or business and can do anything in your device by just voice.
+ bcfd972b93e6d1112bca7d9ff87eb3e50793197d
